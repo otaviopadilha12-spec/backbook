@@ -1,0 +1,23 @@
+<%- include('partials/head', { title: 'Criar • Backbook' }) %>
+<div class="app">
+  <%- include('partials/sidebar') %>
+  <main class="main">
+    <div class="page narrow">
+      <h1 class="page-title">Nova publicação</h1>
+      <form class="card create-card" action="/posts" method="POST">
+        <div class="preview"><img id="preview" src="https://picsum.photos/seed/bb-new/900/900" alt=""></div>
+        <label class="field">
+          <span>URL da imagem</span>
+          <input id="imageInput" type="url" name="image" value="https://picsum.photos/seed/bb-new/900/900" required>
+        </label>
+        <button type="button" id="randomImage" class="btn-secondary">Gerar imagem aleatória</button>
+        <label class="field">
+          <span>Legenda</span>
+          <textarea name="caption" rows="3" placeholder="Escreva uma legenda..."></textarea>
+        </label>
+        <button class="btn-primary" type="submit">Publicar</button>
+      </form>
+    </div>
+  </main>
+</div>
+<%- include('partials/foot') %>

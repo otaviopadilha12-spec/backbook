@@ -1,0 +1,14 @@
+<aside class="sidebar">
+  <a href="/" class="brand">Backbook</a>
+  <nav class="nav">
+    <a href="/" class="nav-item <%= path === '/' ? 'active' : '' %>"><%- icon('home') %><span>Início</span></a>
+    <a href="/explore" class="nav-item <%= path === '/explore' ? 'active' : '' %>"><%- icon('compass') %><span>Explorar</span></a>
+    <a href="/search" class="nav-item <%= path === '/search' ? 'active' : '' %>"><%- icon('search') %><span>Buscar</span></a>
+    <a href="/create" class="nav-item <%= path === '/create' ? 'active' : '' %>"><%- icon('plus') %><span>Criar</span></a>
+    <a href="/notifications" class="nav-item <%= path === '/notifications' ? 'active' : '' %>"><%- icon('heart') %><span>Notificações</span></a>
+    <a href="/profile/<%= currentUser.username %>" class="nav-item <%= path.indexOf('/profile') === 0 ? 'active' : '' %>"><%- icon('user') %><span>Perfil</span></a>
+  </nav>
+  <form action="/logout" method="POST" class="logout-form">
+    <button class="nav-item" type="submit"><%- icon('logout') %><span>Sair</span></button>
+  </form>
+</aside>

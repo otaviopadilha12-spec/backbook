@@ -1,0 +1,21 @@
+<%- include('partials/head', { title: 'Explorar • Backbook' }) %>
+<div class="app">
+  <%- include('partials/sidebar') %>
+  <main class="main">
+    <div class="page">
+      <h1 class="page-title">Explorar</h1>
+      <div class="grid">
+        <% posts.forEach(function(p) { %>
+          <a class="grid-item" href="/posts/<%= p.id %>">
+            <img src="<%= p.image %>" alt="">
+            <div class="grid-overlay">
+              <span><%- icon('heart') %> <%= p.likeCount %></span>
+              <span><%- icon('comment') %> <%= p.comments.length %></span>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  </main>
+</div>
+<%- include('partials/foot') %>

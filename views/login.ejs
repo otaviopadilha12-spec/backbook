@@ -1,0 +1,14 @@
+<%- include('partials/head', { title: 'Entrar • Backbook' }) %>
+<div class="auth">
+  <div class="auth-card">
+    <h1 class="logo">Backbook</h1>
+    <% if (error) { %><p class="alert"><%= error %></p><% } %>
+    <form method="POST" action="/login">
+      <input type="text" name="username" placeholder="Usuário" value="<%= username %>" required autofocus>
+      <input type="password" name="password" placeholder="Senha" required>
+      <button class="btn-primary" type="submit">Entrar</button>
+    </form>
+    <p class="hint">Demo: usuário <b>PADILHA22</b> · senha <b>PADILHA44</b></p>
+  </div>
+</div>
+<%- include('partials/foot') %>

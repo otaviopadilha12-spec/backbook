@@ -1,0 +1,11 @@
+<%- include('partials/head', { title: 'Publicação • Backbook' }) %>
+<div class="app">
+  <%- include('partials/sidebar') %>
+  <main class="main">
+    <div class="feed">
+      <%- include('partials/post', { post: post }) %>
+      <a class="btn-secondary back-link" href="/">← Voltar</a>
+    </div>
+  </main>
+</div>
+<%- include('partials/foot') %>

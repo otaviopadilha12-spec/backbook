@@ -1,0 +1,19 @@
+<%- include('partials/head', { title: 'Editar • Backbook' }) %>
+<div class="app">
+  <%- include('partials/sidebar') %>
+  <main class="main">
+    <div class="page narrow">
+      <h1 class="page-title">Editar perfil</h1>
+      <form class="card create-card" action="/profile/edit" method="POST">
+        <label class="field"><span>URL do avatar</span>
+          <input type="url" name="avatar" value="<%= profile.avatar %>"></label>
+        <label class="field"><span>Nome</span>
+          <input type="text" name="name" value="<%= profile.name %>"></label>
+        <label class="field"><span>Bio</span>
+          <textarea name="bio" rows="3"><%= profile.bio %></textarea></label>
+        <button class="btn-primary" type="submit">Salvar</button>
+      </form>
+    </div>
+  </main>
+</div>
+<%- include('partials/foot') %>

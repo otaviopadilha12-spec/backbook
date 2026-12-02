@@ -1,0 +1,48 @@
+<%- include('partials/head', { title: 'Backbook' }) %>
+<div class="app">
+  <%- include('partials/sidebar') %>
+  <main class="main">
+    <div class="feed">
+      <div class="stories">
+        <% stories.forEach(function(s) { %>
+          <a class="story" href="/profile/<%= s.username %>">
+            <span class="ring"><img src="<%= s.avatar %>" alt=""></span>
+            <span><%= s.username %></span>
+          </a>
+        <% }); %>
+      </div>
+      <% if (!posts.length) { %>
+        <div class="card empty"><p>Nada aqui. <a href="/create">Crie uma publicação</a>.</p></div>
+      <% } %>
+      <% posts.forEach(function(post) { %>
+        <%- include('partials/post', { post: post }) %>
+      <% }); %>
+    </div>
+    <aside class="right-rail">
+      <div class="rail-user">
+        <img src="<%= currentUser.avatar %>" alt="">
+        <div>
+          <a class="username" href="/profile/<%= currentUser.username %>"><%= currentUser.username %></a>
+          <div class="muted"><%= currentUser.name %></div>
+        </div>
+      </div>
+      <% if (suggestions.length) { %>
+        <div class="rail-title"><span>Sugestões</span></div>
+        <% suggestions.forEach(function(s) { %>
+          <div class="suggestion">
+            <img src="<%= s.avatar %>" alt="">
+            <div class="info">
+              <a class="username" href="/profile/<%= s.username %>"><%= s.username %></a>
+              <small>Novo no Backbook</small>
+            </div>
+            <form action="/users/<%= s.id %>/follow" method="POST">
+              <button class="link-btn" type="submit">Seguir</button>
+            </form>
+          </div>
+        <% }); %>
+      <% } %>
+      <p class="rail-footer">© 2026 Backbook</p>
+    </aside>
+  </main>
+</div>
+<%- include('partials/foot') %>

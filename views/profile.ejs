@@ -1,0 +1,44 @@
+<%- include('partials/head', { title: profile.username + ' • Backbook' }) %>
+<div class="app">
+  <%- include('partials/sidebar') %>
+  <main class="main">
+    <div class="page">
+      <header class="profile-head">
+        <img class="avatar-lg" src="<%= profile.avatar %>" alt="">
+        <div class="profile-info">
+          <div class="profile-top">
+            <h2><%= profile.username %></h2>
+            <% if (profile.isMe) { %>
+              <a class="btn-secondary" href="/profile/edit">Editar perfil</a>
+            <% } else { %>
+              <form action="/users/<%= profile.id %>/follow" method="POST">
+                <button class="btn-primary <%= profile.isFollowing ? 'btn-following' : '' %>" type="submit">
+                  <%= profile.isFollowing ? 'Seguindo' : 'Seguir' %>
+                </button>
+              </form>
+            <% } %>
+          </div>
+          <ul class="stats">
+            <li><b><%= profile.posts %></b> publicações</li>
+            <li><b><%= profile.followers %></b> seguidores</li>
+            <li><b><%= profile.following %></b> seguindo</li>
+          </ul>
+          <p class="profile-name"><%= profile.name %></p>
+          <p class="profile-bio"><%= profile.bio %></p>
+        </div>
+      </header>
+      <div class="grid">
+        <% posts.forEach(function(p) { %>
+          <a class="grid-item" href="/posts/<%= p.id %>">
+            <img src="<%= p.image %>" alt="">
+            <div class="grid-overlay">
+              <span><%- icon('heart') %> <%= p.likeCount %></span>
+              <span><%- icon('comment') %> <%= p.comments.length %></span>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  </main>
+</div>
+<%- include('partials/foot') %>

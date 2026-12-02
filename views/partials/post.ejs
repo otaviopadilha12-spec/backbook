@@ -1,0 +1,47 @@
+<article class="post card" data-post-id="<%= post.id %>">
+  <header class="post-head">
+    <a href="/profile/<%= post.author.username %>" class="avatar-sm">
+      <img src="<%= post.author.avatar %>" alt="">
+    </a>
+    <div class="post-head-info">
+      <a href="/profile/<%= post.author.username %>" class="username"><%= post.author.username %></a>
+      <span class="post-time"><%= post.timeAgo %></span>
+    </div>
+    <div class="post-menu">
+      <button class="icon-btn" type="button"><%- icon('dots') %></button>
+      <div class="dropdown">
+        <a href="/posts/<%= post.id %>">Ver publicação</a>
+        <% if (post.userId === currentUser.id) { %>
+          <form action="/posts/<%= post.id %>/delete" method="POST">
+            <button type="submit" class="danger">Excluir</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </header>
+
+  <div class="post-image"><img src="<%= post.image %>" alt=""></div>
+
+  <div class="post-actions">
+    <button class="icon-btn like-btn <%= post.likedByMe ? 'liked' : '' %>" data-id="<%= post.id %>"><%- icon('heart') %></button>
+    <a class="icon-btn" href="/posts/<%= post.id %>"><%- icon('comment') %></a>
+    <button class="icon-btn share-btn" data-link="/posts/<%= post.id %>"><%- icon('send') %></button>
+    <button class="icon-btn save-btn <%= post.savedByMe ? 'saved' : '' %>" data-id="<%= post.id %>"><%- icon('bookmark') %></button>
+  </div>
+
+  <div class="post-body">
+    <div class="likes"><span class="like-count"><%= post.likeCount %></span> curtidas</div>
+    <% if (post.caption) { %>
+      <p class="caption"><a href="/profile/<%= post.author.username %>" class="username"><%= post.author.username %></a> <%= post.caption %></p>
+    <% } %>
+    <ul class="comments">
+      <% post.comments.forEach(function(c) { %>
+        <li><a href="/profile/<%= c.username %>" class="username"><%= c.username %></a> <%= c.text %></li>
+      <% }); %>
+    </ul>
+    <form class="comment-form" data-id="<%= post.id %>">
+      <input type="text" name="text" placeholder="Adicione um comentário..." autocomplete="off" required>
+      <button type="submit">Publicar</button>
+    </form>
+  </div>
+</article>

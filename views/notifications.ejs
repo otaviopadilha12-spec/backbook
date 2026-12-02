@@ -1,0 +1,20 @@
+<%- include('partials/head', { title: 'Notificações • Backbook' }) %>
+<div class="app">
+  <%- include('partials/sidebar') %>
+  <main class="main">
+    <div class="page narrow">
+      <h1 class="page-title">Notificações</h1>
+      <div class="card">
+        <ul class="notif-list">
+          <% notifications.forEach(function(n) { %>
+            <li class="notif-item">
+              <span class="notif-icon"><%- icon(n.icon) %></span>
+              <p><a class="username" href="/profile/<%= n.username %>"><%= n.username %></a> <%= n.text %> <span class="muted">· <%= n.timeAgo %></span></p>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
+<%- include('partials/foot') %>
